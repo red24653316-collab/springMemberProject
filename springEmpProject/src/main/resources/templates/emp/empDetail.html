@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>사원 상세 조회</title>
+</head>
+<body>
+	<h2>사원 상세 조회</h2>
+	<form th:action="@{/emp/updateEmp.do}" method="post">
+		
+		<table class="info-table">
+			<tr>
+				<td class="label">사원번호</td>
+				<td><input type="number" name="empno" th:value="${emp.empno}" readonly></td>
+			</tr>
+			<tr>
+				<td class="label">사원명</td>
+				<td><input type="text" name="ename" th:value="${emp.ename}" required></td>
+			</tr>
+			<tr>
+				<td class="label">직급</td>
+				<td><input type="text" name="job" th:value="${emp.job}" required></td>
+			</tr>
+			<tr>
+				<td class="label">관리자번호</td>
+				<td><input type="number" name="mgr" th:value="${emp.mgr}"></td>
+			</tr>
+			<tr>
+				<td class="label">입사일</td>
+				<td><input type="date" name="hiredate" th:value="${emp.hiredate}"></td>
+			</tr>
+			<tr>
+				<td class="label">급여</td>
+				<td><input type="number" name="sal" th:value="${emp.sal}"></td>
+			</tr>
+			<tr>
+				<td class="label">커미션</td>
+				<td><input type="number" name="comm" th:value="${emp.comm}"></td>
+			</tr>
+			<tr>
+				<td class="label">부서번호</td>
+				<td><input type="number" name="deptno" th:value="${emp.deptno}"></td>
+			</tr>
+		</table>
+		
+		<a th:href="@{/emp/empList.do}" class="btn btn-secondary">목록으로</a>
+		<button type="submit" class="btn btn-primary" style="margin-left: 5px;">수정하기</button>
+		<a th:href="@{/emp/deleteEmp.do(empno=${emp.empno})}" class="btn btn-danger" style="margin-left: 5px;" onclick="return confirm('정말로 사원을 삭제하시겠습니다?')">삭제하기</a>
+	</form>
+</body>
+</html>

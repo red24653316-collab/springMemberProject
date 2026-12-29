@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>사원 목록</title>
+</head>
+<body>
+	<h2>사원 목록</h2>
+	<table class="info-table">
+		<thead>
+			<tr>
+				<th>사원번호</th>
+				<th>사원명</th>
+				<th>직급</th>
+				<th>관리자번호</th>
+				<th>입사일</th>
+				<th>급여</th>
+				<th>커미션</th>
+				<th>부서번호</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="emp : ${empList}">
+				<td>
+					<a th:href="@{/emp/empDetail.do(empno=${emp.empno})}" th:text="${emp.empno}">7788</a>
+				</td>
+				<td th:text="${emp.ename}">SCOTT</td>
+				<td th:text="${emp.job}">ANALYST</td>
+				<td th:text="${emp.mgr != null ? emp.mgr : 0}">7566</td>
+				<td th:text="${emp.hiredate}">2026-11-04</td>
+				<td th:text="${#numbers.formatInteger(emp.sal, 0, 'COMMA')}">3,000</td>
+				<td th:text="${emp.comm != null ? #numbers.formatInteger(emp.comm, 0, 'COMMA') : 0}">0</td>
+				<td th:text="${emp.deptno}">10</td>
+			</tr>
+			<tr th:if="${#lists.isEmpty(empList)}">
+				<td colspan="8">등록된 사원이 존재하지 않습니다.</td>
+			</tr>
+		</tbody>
+	</table>
+	
+	<a th:href="@{/emp/openInsertEmp.do}" class="btn btn-primary" style="magin-left: 5px;">사원등록</a>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>사원 등록</title>
+</head>
+<body>
+	<h2>사원등록</h2>
+	<form th:action="@{/emp/insertEmp.do}" method="post">
+		<table class="info-table">
+			<tr>
+				<td class="label">사원번호</td>
+				<td>
+					<input type="number" name="empno" required placeholder="4자리 숫자 입력">
+				</td>
+			</tr>
+			<tr>
+				<td class="label">사원명</td>
+				<td>
+					<input type="text" name="ename" required>
+				</td>
+			</tr>
+			<tr>
+				<td class="label">직급</td>
+				<td>
+					<input type="text" name="job" required>
+				</td>
+			</tr>
+			<tr>
+				<td class="label">관리자번호</td>
+				<td>
+					<input type="number" name="mgr" required placeholder="4자리 숫자 입력 또는 없으면 0 입력">
+				</td>
+			</tr>
+			<tr>
+				<td class="label">입사일</td>
+				<td>
+					<input type="date" name="hiredate" required th:value="${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}">
+				</td>
+			</tr>
+			<tr>
+				<td class="label">급여</td>
+				<td>
+					<input type="number" name="sal" value="0">
+				</td>
+			</tr>
+			<tr>
+				<td class="label">커미션</td>
+				<td>
+					<input type="number" name="comm" value="0">
+				</td>
+			</tr>
+			<tr>
+				<td class="label">부서번호</td>
+				<td>
+					<input type="number" name="deptno" required placeholder="2자리 숫자 입력">
+				</td>
+			</tr>
+		</table>
+		<button type="submit" class="btn btn-primary">저장</button>
+		<a th:href="@{/emp/empList.do}" class="btn btn-secondary">취소</a>
+	</form>
+</body>
+</html>
